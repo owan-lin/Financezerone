@@ -1,0 +1,42 @@
+/* Utility type stays quiet, while amounts align like a ledger. */
+:root{--type-body:13px;--type-note:12px;--type-micro:11px;--type-prose:'Noto Sans SC',sans-serif;--type-data:'Albert Sans','Noto Sans SC',sans-serif}
+.nav-item,.text-button,.primary,.quick-toggle,.today-button,.record-type-tabs button{font-family:var(--type-prose);font-weight:500;line-height:1.5;letter-spacing:0}
+.nav-item{font-size:13px}.nav-item.active{font-weight:550}
+.primary,.quick-toggle{font-size:13px}.today-button,.text-button,.section-toolbar .text-button,.daily-footer .primary{font-size:12px}
+.choice-trigger,.choice-menu [role=option]{font-family:var(--type-data);font-size:13px;font-weight:450;line-height:1.5;letter-spacing:0}
+.statistics-options .choice-trigger,.header-actions .choice-trigger,.preset-row .choice-trigger{font-size:12px;font-weight:500}
+.statistics-bar>span,.statistics-bar>button{font:400 12px/1.6 var(--type-prose)}
+.statistics-bar>button{font-weight:500}.statistics-bar>span{color:var(--muted)}
+.summary-metric h2{font-family:var(--type-prose);font-size:12px;font-weight:500;letter-spacing:0;line-height:1.5}
+.metric-currency{font-family:var(--type-data);font-size:11px;font-weight:550;letter-spacing:.04em}
+.metric-value strong,.record-amount,.ledger-table td:last-child,.record-details dd,.preset-row input,.chart-axis,.chart-tooltip,.chart-range,.target-line span,.zero-line span,.composition-legend b,.composition-legend small,#month-budget,#quick-form input{font-family:var(--type-data);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0}
+.metric-value strong{font-weight:550;letter-spacing:-.025em}
+.weekdays{font-family:var(--type-prose);font-size:12px;line-height:1.5}.weekdays span{font-weight:400}
+.day-number{font-family:var(--type-data);font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:0}
+.day-money{font-family:var(--type-data);font-size:11px;line-height:1.45;font-weight:500;letter-spacing:0}
+.day-count,.today-label{font:400 11px/1.5 var(--type-data)}
+.day-header p{font-family:var(--type-prose);font-size:12px;line-height:1.6;font-weight:400}
+.preset-label,.record-info b{font-family:var(--type-prose);font-size:13px;line-height:1.6;font-weight:450;letter-spacing:0}
+.preset-row input{font-size:14px;font-weight:500;line-height:1.5}.preset-row input::placeholder{color:var(--muted);opacity:.65;font-weight:400}
+.progress-count{margin-left:0;vertical-align:baseline;font:500 12px/1.5 var(--type-data);letter-spacing:.02em}
+.preset-caption,.transactions .section-toolbar{color:var(--muted);font:400 12px/1.6 var(--type-prose)}
+.preset-caption{display:flex;align-items:baseline;gap:8px}.preset-caption .progress-count{color:var(--ink)}
+.record-info small,.daily-footer span,.preset-editor-hint,.muted,.empty{font-size:12px;font-weight:400;line-height:1.65;letter-spacing:0}
+.record-amount{font-size:13px;font-weight:500}.record-info small{margin-top:3px}
+.ledger-table th{font-family:var(--type-prose);font-size:12px;line-height:1.5;font-weight:550;letter-spacing:0}
+.ledger-table td{font-family:var(--type-data);font-size:13px;line-height:1.65;font-weight:400}.ledger-table td:last-child{font-weight:500}
+.panel-header input,.field,.preset-editor-row input,.preset-editor-row select{font-family:var(--type-prose);font-size:13px;font-weight:400;line-height:1.6}
+.field{font-size:12px;color:var(--muted)}.field>input{font:450 14px/1.5 var(--type-data);color:var(--ink)}
+input::placeholder{font-weight:400;opacity:1;color:var(--muted)}.panel-header input::placeholder{color:var(--muted)}
+.type-toggle span,.record-type-tabs button{font-size:12px;line-height:1.5;font-weight:500}
+.detail-heading{font:500 12px/1.6 var(--type-prose)}.record-details dl>div{font-size:13px;line-height:1.65}.record-details dt{font:400 12px/1.8 var(--type-prose)}.record-details dd{font-weight:450}.record-details dd small{font-size:11px;line-height:1.6}.detail-footer button{font-size:12px;font-weight:500}
+#quick-date{font:500 12px/1.5 var(--type-data)}#quick-form #quick-note{font:400 13px/1.5 var(--type-prose)}
+#budget-form,.budget-values>span,.budget-values p,.activity-overview p,.activity-number>span{font-size:12px;line-height:1.65;font-weight:400}
+.budget-ring span{font-size:12px;font-weight:400;line-height:1.5}.budget-values small,.mini-ring small{font-size:12px;font-weight:450}
+.activity-overview p{margin:0}.activity-number{gap:6px}.activity-number>span{white-space:nowrap}
+.chart-heading>span,.chart-axis{font-size:12px;line-height:1.5;font-weight:400}.chart-heading h3,.chart-heading .choice-trigger{font-family:var(--type-prose);font-size:13px;font-weight:500;letter-spacing:0}
+.chart-range,.zero-line span,.target-line span{font-size:11px;font-weight:500;line-height:1.4}.chart-tooltip{font-size:12px;line-height:1.6;font-weight:400}.chart-tooltip b{font-weight:500}
+.composition-legend button{font-size:13px;line-height:1.6;font-weight:400}.composition-legend b{font-weight:500}.composition-legend small{font-size:12px;font-weight:400}.composition-ring>span,.composition-ring small{font-size:11px;line-height:1.4}.heatmap button{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}.heatmap-key{font-size:11px}
+.fx-explanation,#fx-quote-info{font:400 12px/1.75 var(--type-prose)}
+.summary-disclosure[open]>summary{justify-content:flex-end;min-height:24px;padding:0 0 8px}.summary-disclosure[open] #summary-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.summary-disclosure[open]>summary svg{margin-left:0}.summary-disclosure>summary{font-size:12px}
+@media(max-width:650px){.statistics-options .choice-trigger{font-size:12px}.statistics-bar>span{font-size:11px}.chart-heading>span{font-size:11px}.activity-overview p,.activity-number>span{font-size:11px}.day-money{font-size:10px}.day-count,.today-label{font-size:10px}.ledger-table td{font-size:12px}.ledger-table th{font-size:11px}.record-amount{font-size:13px}.header-actions .choice-trigger{font-size:11px}.activity-overview{gap:10px}.activity-number{gap:4px}.budget-values p{font-size:11px}}

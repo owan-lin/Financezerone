@@ -82,7 +82,7 @@ function renderDay(){
   const d=new Date(selected+'T12:00:00'),list=records.filter(r=>r.date===selected);
   $('selected-weekday').textContent=d.toLocaleDateString('zh-CN',{weekday:'long'})+(selected===dateKey(now)?' · 今天':'');
   $('selected-title').textContent=`${d.getMonth()+1}月${d.getDate()}日`;
-  $('day-count').textContent=`${list.length} 笔`;
+  $('day-count').textContent=`${list.length} 笔记录`;
   $('day-records').innerHTML=list.length?list.map(recordHTML).join(''):'<div class="empty">暂无记录</div>';
   renderDaily();
 }
@@ -120,7 +120,7 @@ $('entry-form').onsubmit=e=>{
   const r={id:editing||crypto.randomUUID(),date,type,currency:code,cents,category:$('category').value,note:$('note').value.trim(),...(old?.presetId&&type==='expense'?{presetId:old.presetId}:{})};
   if(r.presetId&&records.some(x=>x.id!==r.id&&x.presetId===r.presetId&&x.date===date&&x.type==='expense'))delete r.presetId;
   const next=editing?records.map(x=>x.id===editing?r:x):[...records,r];
-  if(!persist(next,presets,code))return;records=next;currency=code;selected=date;const d=new Date(date+'T12:00:00');month=new Date(d.getFullYear(),d.getMonth(),1);$('entry-dialog').close();render();toast(editing?'记录已更新':'已保存');
+  if(!persist(next))return;records=next;selected=date;const d=new Date(date+'T12:00:00');month=new Date(d.getFullYear(),d.getMonth(),1);$('entry-dialog').close();render();toast(editing?'记录已更新':'已保存');
 };
 $('delete-btn').onclick=()=>{if(!editing||!confirm('删除这笔记录？此操作无法撤销。'))return;const next=records.filter(r=>r.id!==editing);if(!persist(next))return;records=next;$('entry-dialog').close();render();toast('记录已删除');};
 $('daily-form').onsubmit=e=>{
@@ -147,7 +147,7 @@ $('new-preset').onclick=()=>{draft=readDraft();if(draft.length>=30){toast('最�
 $('preset-editor').onclick=e=>{const b=e.target.closest('[data-remove-preset]');if(!b)return;draft=readDraft().filter(p=>p.id!==b.dataset.removePreset);renderPresetEditor();};
 $('presets-form').onsubmit=e=>{e.preventDefault();try{const next=validatePresets(readDraft());if(!persist(records,next))return;presets=next;$('presets-dialog').close();renderDaily();toast('预设已保存');}catch(error){toast(error.message);}};
 $('search').oninput=renderRecords;$('type-filter').onchange=renderRecords;$('record-currency-filter').onchange=renderRecords;
-$('export-btn').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,currency,records,presets},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`日迹备份-${dateKey(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('备份已导出');};
+$('export-btn').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,currency,records,presets},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`明账备份-${dateKey(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('备份已导出');};
 $('import-btn').onclick=()=>$('import-file').click();
 $('import-file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
@@ -158,8 +158,7 @@ $('import-file').onchange=async e=>{
     if(presets.length+newPresets.length>30)throw Error();
     if(!confirm(`导入 ${fresh.length} 条记录和 ${newPresets.length} 个预设？现有数据会保留。`))return;
     const next=[...records,...fresh],nextPresets=[...presets,...newPresets];if(!persist(next,nextPresets))return;records=next;presets=nextPresets;render();toast('备份已导入');
-  }catch{toast('导入失败：请选择有效的日迹 JSON 备份。');}finally{e.target.value='';}
+  }catch{toast('导入失败：请选择有效的明账 JSON 备份。');}finally{e.target.value='';}
 };
 window.addEventListener('storage',e=>{if(e.key===KEY){try{const data=JSON.parse(e.newValue),nextRecords=data?validateRecords(data.records):[],nextPresets=data?.presets!==undefined?validatePresets(data.presets):defaults();records=nextRecords;presets=nextPresets;currency=data?.currency==='CNY'?'CNY':'USD';render();}catch{toast('另一窗口的数据无效，请检查备份。');}}});
 render();if(!storageAvailable)toast('部分本地数据读取失败，请检查备份。');
-

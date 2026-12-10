@@ -1,0 +1,75 @@
+/* Product references and adapted tokens are documented in APPEARANCE-REFERENCES.md. */
+:root[data-theme=graphite]{--night-bg:#111113;--night-panel:#19191D;--night-raised:#242429;--night-ink:#EEEEF0;--night-muted:#A8A8B3;--primary:#B5ADF2;--emphasis:#8BA7D9;--income:#93C5AA;--expense:#E1B7A2;--night-line:#2B2B31}
+:root[data-theme=carbon]{--night-bg:#151515;--night-panel:#202123;--night-raised:#2A2B2D;--night-ink:#F2F2F2;--night-muted:#B5B5B8;--primary:#FF6363;--emphasis:#FFB8A8;--income:#9BC6A8;--expense:#F2A19A;--night-line:#303134}
+:root[data-theme=inkgreen]{--night-bg:#101714;--night-panel:#18211D;--night-raised:#232E28;--night-ink:#EFF4F0;--night-muted:#B0BDB4;--primary:#78C59D;--emphasis:#BDCEB5;--income:#97D8B3;--expense:#E5B6A4;--night-line:#2D3B33}
+:root[data-theme=slateblue]{--night-bg:#13171D;--night-panel:#1B212A;--night-raised:#252D38;--night-ink:#F1F4F8;--night-muted:#AFB8C6;--primary:#9ABBEA;--emphasis:#C5B8A1;--income:#A6D0C1;--expense:#E2BAB5;--night-line:#303C4B}
+:root[data-mode=dark]{color-scheme:dark;--bg:var(--night-bg);--ink:var(--night-ink);--deep:var(--night-ink);--muted:var(--night-muted);--soft:var(--night-panel);--neutral:var(--night-muted);--secondary:var(--night-muted);--line:var(--night-line);--hairline:var(--night-line);--surface-fill:var(--night-panel);--panel-tint:var(--night-panel);--surface-strong:color-mix(in srgb,var(--night-ink) 9%,var(--night-panel));--selection:var(--surface-strong);--button-bg:var(--primary);--depth-ink:var(--night-raised);--ring-signal:var(--primary);--control-ink:var(--night-ink);--aux7:var(--primary);--aux8:var(--emphasis);background:var(--night-bg)}
+:root[data-mode=dark] body{background:var(--bg);color:var(--ink)}
+:root[data-mode=dark] .app-header{background:var(--night-bg);border:0;box-shadow:none}
+:root[data-mode=dark] .brand-icon{color:var(--muted)}
+:root[data-mode=dark] :is(.nav-item.active,.currency-tabs [aria-pressed=true],.record-type-tabs [aria-pressed=true],.quick-tabs [aria-selected=true],.quick-toggle[aria-expanded=true]){background:var(--night-raised);color:var(--ink);border-color:transparent;box-shadow:none}
+:root[data-mode=dark] .primary{background:var(--primary);color:var(--night-bg);box-shadow:none;border-color:transparent}
+:root[data-mode=dark] .primary:hover{background:color-mix(in srgb,var(--primary) 85%,white);color:var(--night-bg);box-shadow:none}
+:root[data-mode=dark] :is(.summary-metric,.activity-overview,.trend-section,.habit-section,.record-details){background:var(--night-panel);box-shadow:none;border-color:transparent}
+:root[data-mode=dark] :is(.summary-metric:last-child,.budget-overview){background:var(--night-raised);color:var(--ink);box-shadow:none;border:0}
+:root[data-mode=dark] :is(.summary-metric:last-child h2,.summary-metric:last-child .metric-currency,.summary-metric:last-child .metric-value+.metric-value strong,.budget-ring span,.budget-values>span,.budget-values p){color:var(--muted)}
+:root[data-mode=dark] :is(.summary-metric:last-child .metric-value strong,.budget-values b){color:var(--ink)}
+:root[data-mode=dark] .summary-metric[data-stat-type]:is(:hover,[aria-pressed=true]){background:var(--surface-strong);box-shadow:none}
+:root[data-mode=dark] .weekdays{background:transparent;color:var(--muted)}
+:root[data-mode=dark] .weekdays span:nth-last-child(-n+2){color:var(--muted)}
+:root[data-mode=dark] .day{background:transparent;color:var(--ink);box-shadow:none;border:0}
+:root[data-mode=dark] .day:is(:hover,.type-match){background:var(--night-panel);box-shadow:none}
+:root[data-mode=dark] .day.selected{background:var(--night-raised);box-shadow:none}
+:root[data-mode=dark] .day:is(.outside,.other-month){background:transparent;color:var(--muted)}
+:root[data-mode=dark] .day.is-today .day-number{background:var(--primary);color:var(--night-bg)}
+:root[data-mode=dark] .day-money.expense-text{color:var(--expense)}
+:root[data-mode=dark] .day-count{color:var(--muted)}
+:root[data-mode=dark] :is(.small-add,.today-button){background:var(--night-panel);color:var(--ink);border-color:transparent}
+:root[data-mode=dark] .record:hover{background:var(--night-panel)}
+:root[data-mode=dark] :is(.choice-trigger,.quick-toggle,.quick-tabs button,.preset-row input,.preset-row.saved:not(.dirty) input,.preset-row .choice-trigger,.field>input,.field>select,.panel-header input,.panel-header select,.preset-editor-row input,.preset-editor-row select,select){background:var(--night-raised);color:var(--ink);border-color:transparent;box-shadow:none}
+:root[data-mode=dark] :is(.choice-trigger:hover,.choice-trigger[aria-expanded=true],.preset-row input:focus,.field>input:focus){background:var(--surface-strong);color:var(--ink);border-color:transparent}
+:root[data-mode=dark] :is(.preset-row.dirty,.preset-row.saved:not(.dirty)){border-color:transparent}
+:root[data-mode=dark] :is(.choice-menu,.choice-menu [role=option],.choice-menu input,dialog){background:var(--night-panel);color:var(--ink);border-color:transparent}
+:root[data-mode=dark] :is(dialog,.choice-menu){box-shadow:0 20px 65px #0007}
+:root[data-mode=dark] .choice-menu [role=option]:is(:hover,[aria-selected=true]){background:var(--surface-strong);color:var(--ink)}
+:root[data-mode=dark] dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+:root[data-mode=dark] .type-toggle input:checked+span{background:var(--night-raised);color:var(--ink);box-shadow:none}
+:root[data-mode=dark] :is(.palette-option,.font-option,.featured-option){background:var(--night-raised);color:var(--ink);border-color:transparent;box-shadow:none}
+:root[data-mode=dark] :is(.palette-option,.font-option,.featured-option):is(:hover,[aria-pressed=true]){background:var(--surface-strong);border-color:transparent;box-shadow:none}
+:root[data-mode=dark] :is(.ledger-table th,.analysis-table th){background:var(--night-panel);color:var(--muted)}
+:root[data-mode=dark] .ledger-table tr[data-id]:hover{background:var(--night-panel)}
+:root[data-mode=dark] :is(.composition-ring>span,.donut-center){background:var(--night-bg);color:var(--muted);box-shadow:none}
+:root[data-mode=dark] .composition-legend button{background:transparent;color:var(--ink)}
+:root[data-mode=dark] .composition-legend button:hover{background:var(--night-panel)}
+:root[data-mode=dark] .budget-ring{background:conic-gradient(var(--ring-signal) var(--ring),var(--night-line) 0);box-shadow:none}
+:root[data-mode=dark] .budget-ring:before{background:var(--night-raised);box-shadow:none}
+:root[data-mode=dark] .mini-ring{background:conic-gradient(var(--primary) var(--ring),var(--night-line) 0);box-shadow:none}
+:root[data-mode=dark] .mini-ring>span{background:var(--night-panel);color:var(--ink);box-shadow:none}
+:root[data-mode=dark] .composition-ring{box-shadow:none}
+:root[data-mode=dark] .daily-chart{background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--hairline) 25%);border-bottom-color:var(--hairline)}
+:root[data-mode=dark] .column-fill{background:var(--primary);box-shadow:none}
+:root[data-mode=dark] .chart-column:is(:hover,:focus-visible) .column-fill{background:color-mix(in srgb,var(--primary) 75%,white)}
+:root[data-mode=dark] .chart-column .income-fill{background:var(--emphasis)!important}
+:root[data-mode=dark] .target-line{border-color:var(--muted);opacity:.7}
+:root[data-mode=dark] .zero-line{border-color:var(--muted)}
+:root[data-mode=dark] :is(.target-line span,.zero-line span,.chart-range){background:var(--night-panel);color:var(--muted)}
+:root[data-mode=dark] .chart-tooltip{background:var(--night-raised);border:0;color:var(--ink);box-shadow:0 4px 14px #0004}
+:root[data-mode=dark] :is(.heatmap button,.heatmap-key i){background:color-mix(in srgb,var(--primary) calc(var(--heat) * .45),var(--night-raised));color:var(--ink)}
+:root[data-mode=dark] .heatmap button span{color:inherit}
+:root[data-mode=dark] :is(.danger,.fx-warning){color:#EFB1A7!important}
+:root[data-mode=dark] :is(.empty,.empty button){color:var(--muted)}
+:root[data-mode=dark] #toast{background:var(--night-raised);color:var(--ink);border:0}
+:root[data-mode=dark] ::placeholder{color:var(--muted);opacity:1}
+:root[data-mode=dark] ::selection{background:var(--primary);color:var(--night-bg)}
+:root[data-mode=dark] :is(button,a,input,select,summary):focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+/* The new light option borrows a restrained finance-app hierarchy. */
+:root[data-theme=paper] body,:root[data-theme=paper] .app-header{background:#F7F8F6}
+:root[data-theme=paper] :is(.summary-metric,.activity-overview,.trend-section,.habit-section){background:#ECEFEB;box-shadow:none}
+:root[data-theme=paper] :is(.summary-metric:last-child,.budget-overview){background:#E0E9E2;color:var(--ink);box-shadow:none}
+:root[data-theme=paper] :is(.summary-metric:last-child h2,.summary-metric:last-child .metric-currency,.budget-ring span,.budget-values>span,.budget-values p){color:var(--muted)}
+:root[data-theme=paper] :is(.summary-metric:last-child .metric-value strong,.budget-values b){color:var(--ink)}
+:root[data-theme=paper] .budget-ring{background:conic-gradient(var(--primary) var(--ring),#BCCBC2 0);box-shadow:none}
+:root[data-theme=paper] .budget-ring:before{background:#E0E9E2;box-shadow:none}
+:root[data-theme=paper] .day{background:#EFF1ED;box-shadow:none}
+:root[data-theme=paper] .day.selected{background:#DAE6DC;box-shadow:none}
+:root[data-theme=paper] .day.is-today .day-number{background:var(--primary);color:white}

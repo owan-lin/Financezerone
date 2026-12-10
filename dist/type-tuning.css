@@ -1,0 +1,20 @@
+/* Match available weights to each face instead of synthesizing heavy Chinese glyphs. */
+:root{--weight-prose:450;--weight-label:550;--weight-emphasis:650;--weight-number:600}
+body{font-weight:var(--weight-prose)}
+:root:is([data-font=wenkai],[data-font=xiaowei],[data-font=huangyou],[data-font=brush],[data-font=round],[data-font=ink],[data-font=editorial],[data-font=book]){--weight-prose:400;--weight-label:400;--weight-emphasis:400}
+:root:is([data-font=round],[data-font=ink],[data-font=editorial],[data-font=book]){font-synthesis:none}
+:root:is([data-font=yahei],[data-font=deng]){--weight-prose:400;--weight-label:400;--weight-emphasis:700}
+:root[data-font=serifsc]{--weight-prose:500;--weight-label:600;--weight-emphasis:650}
+:root[data-font=terminal]{--weight-number:550}
+:root[data-font=book],:root[data-font=xiaowei]{--weight-number:550}
+.preset-label,.record-info b,.ledger-table td:not(:last-child),.composition-legend button{font-weight:var(--weight-prose)}
+.nav-item,.text-button,.primary,.quick-toggle,.today-button,.summary-metric h2,.ledger-table th,.choice-trigger,.choice-menu [role=option],.record-type-tabs button{font-weight:var(--weight-label)}
+.nav-item.active,.font-option-title,.featured-name{font-weight:var(--weight-emphasis)}
+.metric-value strong,.record-amount,.ledger-table td:last-child,.budget-values>strong,.activity-number strong,.budget-ring strong,.record-details h2{font-weight:var(--weight-number);font-variant-numeric:tabular-nums lining-nums}
+.budget-values>strong,.record-details h2{letter-spacing:-.025em}
+.font-preview:not([data-font-preview]) .font-specimen-title{font-weight:500}
+.font-preview[data-font-preview]:not([data-font-preview=serifsc]){font-synthesis:none}
+:root[data-mode=dark] :is(.preset-label,.record-info b,.choice-menu [role=option],.ledger-table td){line-height:1.75}
+:root[data-mode=dark] :is(.metric-value strong,.budget-values>strong,.record-details h2){letter-spacing:0}
+:root[data-mode=dark] .font-preview em{color:var(--muted)}
+@media(max-width:650px){.featured-grid{gap:9px}.featured-option{padding:8px}.featured-preview{padding:9px 8px}.featured-mini-value{font-size:18px;gap:4px}.featured-mini-value>i{width:19px;height:19px;border-width:4px;flex-shrink:0}.section-hint{float:none;display:block;margin-top:5px}.featured-name{font-size:12px}.featured-option small{font-size:10px}.font-specimen-title{font-size:18px}.font-specimen-body{font-size:12px}.font-preview b{display:block;margin-left:0}.chinese-font-grid .font-preview{min-height:100px}}
