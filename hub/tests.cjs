@@ -10,7 +10,7 @@ async function run() {
     __dirname, console, URL, AbortSignal, Buffer, process,
     fetch: async () => {
       if (mode === 'stopped') throw Object.assign(new Error('Connection refused'), {cause:{code:'ECONNREFUSED'}});
-      return {ok:true, text:async () => mode === 'running' ? 'UWMaster 日迹' : 'Different application'};
+      return {ok:true, text:async () => mode === 'running' ? 'UWMaster 明账' : 'Different application'};
     },
     require(name) {
       if (name === 'node:http') return {createServer(fn) {handler = fn; return {on(){},listen(){}};}};

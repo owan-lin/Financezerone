@@ -11,7 +11,7 @@ const port = Number(process.env.HUB_PORT || 4180);
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'apps.json'), 'utf8'));
 const apps = {
   uw: {url:'http://127.0.0.1:8765/', marker:'UWMaster', directory:config.uwDirectory, command:config.python, args:['server.py']},
-  finance: {url:'http://localhost:4173/', marker:'日迹', directory:root, command:process.execPath, args:['server.js']}
+  finance: {url:'http://localhost:4173/', marker:'明账', directory:root, command:process.execPath, args:['server.js']}
 };
 const pending = new Map();
 const contentTypes = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.ttf':'font/ttf','.otf':'font/otf','.jpg':'image/jpeg','.png':'image/png'};
